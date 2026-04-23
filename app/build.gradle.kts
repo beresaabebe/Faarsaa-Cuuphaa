@@ -4,14 +4,14 @@ plugins {
 
 android {
     namespace = "com.beckytech.faarsaacuuphaa"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.beckytech.faarsaacuuphaa"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 4
-        versionName = "1.2.1"
+        targetSdk = 36
+        versionCode = 5
+        versionName = "1.2.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
