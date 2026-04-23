@@ -1,0 +1,40 @@
+package com.beckytech.faarsaacuuphaa.contents.cuuphaa;
+
+public class TitleContents {
+    public String[] title = {
+            "Deeme Iyyeesus",
+            "Dhufe jechi",
+            "Dhuguma dhugaadha",
+            "Wangeelatti",
+            "Harka Yohaannisiin",
+            "Ganna soddomatti",
+            "Ni Bu’e Ilmi (ወረደ ወልድ)",
+            "Galiilati dhaqe",
+            "Sagaltamii saglanu",
+            "Gooftaasaa dursee",
+            "Qorichi Keenya",
+            "Cuuphaan tokkodha",
+            "Gooftaan Cuuphamee",
+            "Ilmi Maariyaamii",
+            "Walakkaa galaanaa",
+            "Yoordaanoosi Dhaloonni Koo",
+            "Nuti cuuphamne",
+            "Amantiif cuuphaadhaa",
+            "Cuuphame jira",
+            "Iyyesuus Cuuphameera",
+            "Gooftaan nuuf...",
+            "Yordaanositti",
+            "Ni Cuuphame",
+            "Nuuf cuupham",
+            "Iyyesuus Cuuphame",
+            "Ni cuuphame Iyyesuus",
+            "Yordaanos Gammaddee",
+            "Beenaa ni deemna",
+            "Kiristoos Cuuphame",
+            "Situ naaf Cuuphame",
+            "Ilma Abbaa Ilma Maariyaami",
+            "Kunoo ni cuuphame",
+            "Cuuphame",
+            "Yordaanositti"
+    };
+}
