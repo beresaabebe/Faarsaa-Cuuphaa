@@ -1,5 +1,11 @@
 # Faarsaa Cuuphaa
 
+![Version](https://img.shields.io/badge/version-1.2.4-blue.svg)
+![Target SDK](https://img.shields.io/badge/Target_SDK-37-green.svg)
+![Min SDK](https://img.shields.io/badge/Min_SDK-24-orange.svg)
+![Platform](https://img.shields.io/badge/platform-Android-lightgrey.svg)
+
+
 Faarsaa Cuuphaa is an Android application designed to provide religious lyrics and hymns (Faarsaa). The app features a modern user interface built with View Binding, Material Components, and Jetpack Navigation.
 
 ## Features
@@ -41,6 +47,8 @@ The app uses a hybrid approach for advertisements:
 ## Version History
 
 - **Current Version**: 1.2.4 (Build 7)
+- See [CHANGELOG.md](file:///D:/AndroidStudioProjects/FaarsaaCuuphaa/CHANGELOG.md) for full details.
+
 
 ---
 Developed by BeckyTech.
