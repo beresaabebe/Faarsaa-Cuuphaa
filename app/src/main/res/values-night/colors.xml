@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 Dark Colors -->
+    <color name="primary">#BBC3FF</color>
+    <color name="onPrimary">#001158</color>
+    <color name="primaryContainer">#2539B4</color>
+    <color name="onPrimaryContainer">#DEE1FF</color>
+
+    <color name="secondary">#bfc6dc</color>
+    <color name="onSecondary">#283041</color>
+    <color name="secondaryContainer">#3f4759</color>
+    <color name="onSecondaryContainer">#dae2f9</color>
+
+    <color name="tertiary">#ddbbe0</color>
+    <color name="onTertiary">#3f2845</color>
+    <color name="tertiaryContainer">#573e5c</color>
+    <color name="onTertiaryContainer">#fad8fd</color>
+
+    <color name="error">#ffb4ab</color>
+    <color name="onError">#690005</color>
+    <color name="errorContainer">#93000a</color>
+    <color name="onErrorContainer">#ffdad6</color>
+
+    <color name="background">#1b1b1f</color>
+    <color name="onBackground">#e3e2e6</color>
+    <color name="surface">#1b1b1f</color>
+    <color name="onSurface">#e3e2e6</color>
+    <color name="surfaceVariant">#44474f</color>
+    <color name="onSurfaceVariant">#c4c6d0</color>
+    <color name="outline">#8e9099</color>
+
+    <color name="main_color">#adc6ff</color>
+</resources>

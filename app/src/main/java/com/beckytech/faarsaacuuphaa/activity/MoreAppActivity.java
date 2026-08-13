@@ -6,44 +6,46 @@ import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
-import com.beckytech.faarsaacuuphaa.R;
 import com.beckytech.faarsaacuuphaa.adapter.MoreAppAdapter;
 import com.beckytech.faarsaacuuphaa.contents.moreapps.AppImages;
 import com.beckytech.faarsaacuuphaa.contents.moreapps.AppNameTitle;
 import com.beckytech.faarsaacuuphaa.contents.moreapps.AppUrl;
 import com.beckytech.faarsaacuuphaa.databinding.ActivityMoreAppBinding;
 import com.beckytech.faarsaacuuphaa.model.MoreAppsModel;
-import com.google.android.gms.ads.AdError;
-import com.google.android.gms.ads.AdListener;
-import com.google.android.gms.ads.AdView;
+import com.beckytech.faarsaacuuphaa.utils.AdManager;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class MoreAppActivity extends AppCompatActivity implements MoreAppAdapter.onAppClicked {
-    ActivityMoreAppBinding binding;
+    private ActivityMoreAppBinding binding;
     private List<Object> modelList;
-    public static final int ADS_PER_ITEM = 4;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        super.onCreate(savedInstanceState);
         binding = ActivityMoreAppBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
-        binding.cardView.setOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
 
-        binding.website.setOnClickListener(v -> {
-            Intent intent = new Intent(Intent.ACTION_VIEW);
-            intent.setData(Uri.parse("https://afanoromobatch.wordpress.com/"));
-            startActivity(intent);
+        ViewCompat.setOnApplyWindowInsetsListener(binding.appBarLayout, (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(0, systemBars.top, 0, 0);
+            return insets;
         });
+
+        setSupportActionBar(binding.toolbar);
+        binding.toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+
         getData();
         MoreAppAdapter adapter = new MoreAppAdapter(modelList, this);
-        binding.recyclerMore.setLayoutManager(new LinearLayoutManager(this));
         binding.recyclerMore.setAdapter(adapter);
-        binding.recyclerMore.setHasFixedSize(true);
+
+        AdManager.getInstance(this).loadBannerAd(this, binding.bannerContainer);
     }
 
     private void getData() {

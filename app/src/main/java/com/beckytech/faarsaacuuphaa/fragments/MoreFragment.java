@@ -6,21 +6,25 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.beckytech.faarsaacuuphaa.R;
 import com.beckytech.faarsaacuuphaa.activity.AboutActivity;
 import com.beckytech.faarsaacuuphaa.activity.MoreAppActivity;
+import com.beckytech.faarsaacuuphaa.activity.SettingsActivity;
 import com.beckytech.faarsaacuuphaa.adapter.MoreAdapter;
 import com.beckytech.faarsaacuuphaa.contents.more.MoreImages;
 import com.beckytech.faarsaacuuphaa.contents.more.MoreTitle;
 import com.beckytech.faarsaacuuphaa.model.MoreModel;
+import com.beckytech.faarsaacuuphaa.BuildConfig;
+import com.beckytech.faarsaacuuphaa.utils.AdManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,16 +49,27 @@ public class MoreFragment extends Fragment implements MoreAdapter.onMoreClicked 
         }
         MoreAdapter adapter = new MoreAdapter(list, this);
         recyclerView.setAdapter(adapter);
+
+        TextView versionTv = view.findViewById(R.id.versionTv);
+        versionTv.setText(String.format("Version %s", BuildConfig.VERSION_NAME));
+
+        AdManager.getInstance(getContext()).loadBannerAd(getActivity(), view.findViewById(R.id.banner_container));
     }
 
     @Override
     public void moreClicked(MoreModel model) {
+        if (!model.getTitle().equals("Exit") && !model.getTitle().equals("Settings")) {
+            AdManager.getInstance(getContext()).showInterstitialAd(getActivity());
+        }
         switch (model.getTitle()) {
             case "More Apps":
                 startActivity(new Intent(requireActivity(), MoreAppActivity.class));
                 break;
             case "About us":
                 startActivity(new Intent(requireActivity(), AboutActivity.class));
+                break;
+            case "Settings":
+                startActivity(new Intent(requireActivity(), SettingsActivity.class));
                 break;
             case "Privacy":
                 privacyContents();
@@ -95,12 +110,12 @@ public class MoreFragment extends Fragment implements MoreAdapter.onMoreClicked 
     }
 
     private void exitButton() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(requireActivity(), R.style.MyDialogTheme);
-        builder.setTitle("Cufuu?")
+        new MaterialAlertDialogBuilder(requireActivity())
+                .setTitle("Cufuu?")
                 .setMessage("Cufuu barbaadduu?")
                 .setCancelable(true)
                 .setPositiveButton("Eeyyen", (dialog, which) -> requireActivity().finish())
                 .setNegativeButton("Lakki", (dialog, which) -> Toast.makeText(getContext(), "Galata guddaa qabdu waan fayyadamtaniif!", Toast.LENGTH_SHORT).show())
-                .create().show();
+                .show();
     }
 }

@@ -4,6 +4,7 @@ public class MoreTitle {
     public static String[] title = {
             "More Apps",
             "About us",
+            "Settings",
             "Privacy",
             "Update",
             "Share",

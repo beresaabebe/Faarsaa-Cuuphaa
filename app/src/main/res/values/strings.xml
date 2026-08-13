@@ -3,8 +3,6 @@
     <string name="home">Home</string>
     <string name="cuuphaa">Cuuphaa</string>
     <string name="more">More</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="others">Others</string>
     <string name="back">Back</string>
     <string name="lyrics">Lyrics</string>
@@ -12,9 +10,22 @@
     <string name="copy">Copy</string>
     <string name="prev">Previous</string>
     <string name="next">Next</string>
-    <string name="ad_banner_ad_unit">ca-app-pub-8504401574247581/7495329750</string>
     <string name="beresa">Beresa Abebe ~ has successfully published a number of Android apps in the Play Store.</string>
     <string name="website">Visit Sagantaa Barnoota Ortodooksii Websites</string>
     <string name="contact_us">Contact us</string>
     <string name="version">Version</string>
+
+    <string name="admob_app_id">ca-app-pub-8504401574247581~7295185056</string>
+    <string name="google_banner_ads_unit_id">ca-app-pub-8504401574247581/7495329750</string>
+    <string name="google_interstitial_ads_unit_id">ca-app-pub-8504401574247581/7602935683</string>
+    <string name="google_app_open_ads_unit_id">ca-app-pub-8504401574247581/9765082054</string>
+    <string name="google_rewarded_interstitial_ads_unit_id">ca-app-pub-8504401574247581/1928776832</string>
+    <string name="google_rewarded_ads_unit_id">ca-app-pub-8504401574247581/8003230596</string>
+    <string name="google_native_advance_ads_unit_id">ca-app-pub-8504401574247581/7160138391</string>
+
+    <string name="unity_app_id">800078111</string>
+    <string name="unity_banner_id">Banner_Android</string>
+    <string name="unity_interstitial_id">Interstitial_Android</string>
+    <string name="unity_rewarded_id">Rewarded_Android</string>
+
 </resources>

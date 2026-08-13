@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AdMob Production IDs for Debugging -->
+    <string name="admob_app_id">ca-app-pub-8504401574247581~7295185056</string>
+    <string name="google_banner_ads_unit_id">ca-app-pub-8504401574247581/7495329750</string>
+    <string name="google_interstitial_ads_unit_id">ca-app-pub-8504401574247581/7602935683</string>
+    <string name="google_app_open_ads_unit_id">ca-app-pub-8504401574247581/9765082054</string>
+    <string name="google_rewarded_interstitial_ads_unit_id">ca-app-pub-8504401574247581/1928776832</string>
+    <string name="google_rewarded_ads_unit_id">ca-app-pub-8504401574247581/8003230596</string>
+    <string name="google_native_advance_ads_unit_id">ca-app-pub-8504401574247581/7160138391</string>
+</resources>

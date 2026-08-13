@@ -2,6 +2,37 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Material 3 Light Colors -->
+    <color name="primary">#004aad</color>
+    <color name="onPrimary">#ffffff</color>
+    <color name="primaryContainer">#DEE1FF</color>
+    <color name="onPrimaryContainer">#001158</color>
+
+    <color name="secondary">#565e71</color>
+    <color name="onSecondary">#ffffff</color>
+    <color name="secondaryContainer">#dae2f9</color>
+    <color name="onSecondaryContainer">#131c2b</color>
+
+    <color name="tertiary">#705575</color>
+    <color name="onTertiary">#ffffff</color>
+    <color name="tertiaryContainer">#fad8fd</color>
+    <color name="onTertiaryContainer">#29132e</color>
+
+    <color name="error">#ba1a1a</color>
+    <color name="onError">#ffffff</color>
+    <color name="errorContainer">#ffdad6</color>
+    <color name="onErrorContainer">#410002</color>
+
+    <color name="background">#fdfbff</color>
+    <color name="onBackground">#1b1b1f</color>
+    <color name="surface">#fdfbff</color>
+    <color name="onSurface">#1b1b1f</color>
+    <color name="surfaceVariant">#e1e2ec</color>
+    <color name="onSurfaceVariant">#44474f</color>
+    <color name="outline">#74777f</color>
+
+    <!-- Legacy compatibility -->
     <color name="main_color">#004aad</color>
     <color name="lavender">#8692f7</color>
 </resources>

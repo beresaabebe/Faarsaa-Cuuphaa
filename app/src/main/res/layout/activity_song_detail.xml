@@ -1,195 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:ads="http://schemas.android.com/apk/res-auto"
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/relativeLayout"
+    android:id="@+id/root_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:theme="@style/Theme.AppCompat.Light.DarkActionBar"
     tools:context=".activity.CuuphaaDetailActivity">
 
-    <RelativeLayout
-        android:id="@+id/toolbar"
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
-        android:background="@drawable/nav_header_bg"
-        android:paddingTop="20dp">
+        android:layout_height="wrap_content"
+        android:background="?attr/colorPrimaryContainer">
 
-        <ImageButton
-            android:id="@+id/back_arrow"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="10dp"
-            android:background="@android:color/transparent"
-            android:contentDescription="@string/back"
-            android:padding="10dp"
-            android:src="@drawable/baseline_arrow_back_prev_24" />
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/collapsingToolbar"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            app:contentScrim="?attr/colorPrimary"
+            app:expandedTitleMarginBottom="16dp"
+            app:expandedTitleMarginStart="16dp"
+            app:expandedTitleTextColor="?attr/colorOnPrimaryContainer"
+            app:collapsedTitleTextColor="?attr/colorOnPrimary"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
 
-        <TextView
-            android:id="@+id/song_title"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:layout_centerVertical="true"
-            android:layout_toEndOf="@id/back_arrow"
-            android:ellipsize="marquee"
-            android:fontFamily="serif"
-            android:marqueeRepeatLimit="marquee_forever"
-            android:scrollHorizontally="true"
-            android:singleLine="true"
-            android:text="@string/app_name"
-            android:textColor="@color/main_color"
-            android:textSize="18sp" />
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                app:layout_collapseMode="pin"
+                app:navigationIcon="@drawable/baseline_arrow_back_prev_24"
+                app:navigationIconTint="?attr/colorOnPrimaryContainer" />
 
-    </RelativeLayout>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
 
-    <ScrollView
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/content_layout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/toolbar"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="80dp"
-        android:background="@color/white"
-        android:padding="10dp">
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <RelativeLayout
-            android:layout_width="wrap_content"
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/viewPager"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintBottom_toTopOf="@id/banner_container"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <FrameLayout
+            android:id="@+id/banner_container"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_horizontal">
+            app:layout_constraintBottom_toBottomOf="parent" />
 
-            <TextView
-                android:id="@+id/songDetails"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
-                android:padding="10dp"
-                android:text="@string/lyrics"
-                android:textColor="@color/black"
-                android:textSize="15sp" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <View
-                android:id="@+id/view1"
-                android:layout_width="wrap_content"
-                android:layout_height="1dp"
-                android:layout_below="@id/songDetails"
-                android:layout_marginStart="30dp"
-                android:layout_marginEnd="30dp"
-                android:background="@color/black" />
-
-            <FrameLayout
-                android:id="@+id/banner_container"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/view1"
-                android:layout_alignParentBottom="true"
-                android:layout_marginTop="10dp"
-                android:orientation="vertical" />
-
-        </RelativeLayout>
-
-    </ScrollView>
-
-    <LinearLayout
-        android:id="@+id/linear_functions"
-        android:layout_width="wrap_content"
+    <com.google.android.material.bottomappbar.BottomAppBar
+        android:id="@+id/bottomAppBar"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:gravity="bottom"
-        android:orientation="horizontal"
-        android:padding="5dp">
+        android:layout_gravity="bottom"
+        app:backgroundTint="?attr/colorSurface">
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/shareCardView"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@color/white"
-            ads:cardCornerRadius="50dp"
-            ads:cardElevation="5dp"
-            ads:cardMaxElevation="10dp">
+            android:gravity="center"
+            android:orientation="horizontal">
 
-            <ImageButton
-                android:id="@+id/shareButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@android:color/white"
-                android:backgroundTint="@color/white"
-                android:contentDescription="@string/share"
-                android:padding="10dp"
-                android:src="@drawable/baseline_share_24" />
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/copyCardView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@color/white"
-            ads:cardCornerRadius="50dp"
-            ads:cardElevation="5dp"
-            ads:cardMaxElevation="10dp">
-
-            <ImageButton
-                android:id="@+id/copyButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@android:color/white"
-                android:backgroundTint="@color/white"
-                android:contentDescription="@string/copy"
-                android:padding="10dp"
-                android:src="@drawable/baseline_content_copy_24" />
-
-        </androidx.cardview.widget.CardView>
-
-        <androidx.cardview.widget.CardView
-            android:id="@+id/prevCard"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@color/white"
-            ads:cardCornerRadius="50dp"
-            ads:cardElevation="5dp"
-            ads:cardMaxElevation="10dp">
-
-            <ImageButton
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Material3.Button.IconButton"
                 android:id="@+id/prevButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@android:color/white"
-                android:backgroundTint="@color/white"
-                android:contentDescription="@string/prev"
-                android:padding="10dp"
-                android:src="@drawable/baseline_arrow_back_prev_24" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/baseline_arrow_back_prev_24"
+                app:iconTint="?attr/colorOnSurface"
+                android:contentDescription="@string/prev" />
 
-        </androidx.cardview.widget.CardView>
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Material3.Button.IconButton"
+                android:id="@+id/copyButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/baseline_content_copy_24"
+                app:iconTint="?attr/colorOnSurface"
+                android:contentDescription="@string/copy" />
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/nextCard"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_margin="10dp"
-            android:background="@color/white"
-            ads:cardCornerRadius="50dp"
-            ads:cardElevation="5dp"
-            ads:cardMaxElevation="10dp">
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Material3.Button.IconButton"
+                android:id="@+id/shareButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/baseline_share_24"
+                app:iconTint="?attr/colorOnSurface"
+                android:contentDescription="@string/share" />
 
-            <ImageButton
+            <com.google.android.material.button.MaterialButton
+                style="@style/Widget.Material3.Button.IconButton"
                 android:id="@+id/nextButton"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:background="@android:color/white"
-                android:backgroundTint="@color/white"
-                android:contentDescription="@string/next"
-                android:padding="10dp"
-                android:src="@drawable/baseline_arrow_forward_24" />
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:icon="@drawable/baseline_arrow_forward_24"
+                app:iconTint="?attr/colorOnSurface"
+                android:contentDescription="@string/next" />
 
-        </androidx.cardview.widget.CardView>
+        </LinearLayout>
 
-    </LinearLayout>
+    </com.google.android.material.bottomappbar.BottomAppBar>
 
-</RelativeLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

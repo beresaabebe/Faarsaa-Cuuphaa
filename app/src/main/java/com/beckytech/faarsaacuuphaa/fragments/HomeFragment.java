@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SearchView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -18,6 +19,7 @@ import com.beckytech.faarsaacuuphaa.adapter.MainAdapter;
 import com.beckytech.faarsaacuuphaa.contents.cuuphaa.SubTitleContents;
 import com.beckytech.faarsaacuuphaa.contents.cuuphaa.TitleContents;
 import com.beckytech.faarsaacuuphaa.model.Model;
+import com.beckytech.faarsaacuuphaa.utils.AdManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +29,7 @@ public class HomeFragment extends Fragment implements MainAdapter.onSongClicked 
     private final TitleContents titleContents = new TitleContents();
     private final SubTitleContents subTitleContents = new SubTitleContents();
     private List<Model> list;
+    private MainAdapter adapter;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -41,9 +44,26 @@ public class HomeFragment extends Fragment implements MainAdapter.onSongClicked 
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setHasFixedSize(true);
 
-        MainAdapter adapter = new MainAdapter(list, this);
         list.sort(MainAdapter.sort);
+        adapter = new MainAdapter(list, this);
         recyclerView.setAdapter(adapter);
+
+        SearchView searchView = view.findViewById(R.id.searchView);
+        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
+            @Override
+            public boolean onQueryTextSubmit(String query) {
+                adapter.filter(query);
+                return true;
+            }
+
+            @Override
+            public boolean onQueryTextChange(String newText) {
+                adapter.filter(newText);
+                return true;
+            }
+        });
+
+        AdManager.getInstance(getContext()).loadBannerAd(getActivity(), view.findViewById(R.id.banner_container));
     }
 
     private void dataInitialize() {
@@ -55,6 +75,7 @@ public class HomeFragment extends Fragment implements MainAdapter.onSongClicked 
 
     @Override
     public void clickedSong(Model model) {
+        AdManager.getInstance(getContext()).showInterstitialAd(getActivity());
         startActivity(new Intent(getContext(), CuuphaaDetailActivity.class).putExtra("data", model));
     }
 }
